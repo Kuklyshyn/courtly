@@ -1,0 +1,6 @@
+{
+  "require": ["tsx/cjs"],
+  "file": ["test/setup.ts"],
+  "spec": ["test/**/*.test.ts"],
+  "timeout": 15000
+}
