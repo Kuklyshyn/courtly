@@ -167,6 +167,28 @@ describe('Creating bookings', () => {
     assert.equal(res.body.error.code, 'BOOKING_IN_PAST');
   });
 
+  describe('booking window (today + 13 days)', () => {
+    const book = async (daysAhead: number) => {
+      const user = await createUser();
+      const court = await createCourt();
+      return server
+        .api()
+        .post('/api/bookings')
+        .set(auth(user.token))
+        .send({ courtId: court.id, date: await facilityDate(daysAhead), startHour: 10, hours: 1 });
+    };
+
+    it('accepts a booking on the last day of the window', async () => {
+      assert.equal((await book(13)).status, 201);
+    });
+
+    it('rejects a booking one day past the window', async () => {
+      const res = await book(14);
+      assert.equal(res.status, 400);
+      assert.equal(res.body.error.code, 'BOOKING_TOO_FAR_AHEAD');
+    });
+  });
+
   it('rejects bookings longer than 2 hours', async () => {
     const user = await createUser();
     const court = await createCourt();

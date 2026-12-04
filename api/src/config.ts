@@ -15,4 +15,6 @@ export const config = {
   facilityName: process.env.FACILITY_NAME ?? 'Riverside Racquet Club',
   // How long before the start a user may still cancel.
   cancellationWindowHours: 2,
+  // Bookings can be made for today and the next (bookingWindowDays - 1) days. The UI shows the same range.
+  bookingWindowDays: 14,
 };

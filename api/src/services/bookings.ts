@@ -94,6 +94,18 @@ export async function createBooking(userId: number, input: CreateBookingInput): 
     );
   }
 
+  // Calendar check in the facility's time zone, using the database clock like the other time rules.
+  const { rows: window } = await pool.query<{ tooFar: boolean }>(
+    `SELECT $1::date >= (now() AT TIME ZONE $2)::date + $3::int AS "tooFar"`,
+    [input.date, tz(), config.bookingWindowDays],
+  );
+  if (window[0]?.tooFar) {
+    throw badRequest(
+      'BOOKING_TOO_FAR_AHEAD',
+      `Bookings open ${config.bookingWindowDays} days ahead. Please pick an earlier date.`,
+    );
+  }
+
   try {
     // The "in the past" check uses the database clock (now()), the same clock as the cancellation rule.
     // No row inserted means the start time has already passed.

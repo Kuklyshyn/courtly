@@ -6,6 +6,7 @@ import { Alert, Spinner, SportPill } from '../components/ui';
 import { addDays, dayOfMonth, formatDay, formatPrice, hourLabel, hourRange, month, weekday } from '../format';
 import { buildTiles, canStartAt } from '../slots';
 
+// Same window as the API (config.bookingWindowDays): today and the next 13 days.
 const BOOKING_WINDOW_DAYS = 14;
 
 type BookState =
