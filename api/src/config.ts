@@ -12,6 +12,7 @@ export const config = {
   jwtSecret: required('JWT_SECRET'),
   // Opening hours and the day boundaries for availability are local to the facility.
   facilityTimezone: process.env.FACILITY_TIMEZONE ?? 'Europe/Lisbon',
+  facilityName: process.env.FACILITY_NAME ?? 'Riverside Racquet Club',
   // How long before the start a user may still cancel.
   cancellationWindowHours: 2,
 };

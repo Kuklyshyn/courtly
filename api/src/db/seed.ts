@@ -6,9 +6,9 @@ import { pool } from './pool';
 // so restarting the stack never duplicates rows or overwrites changes made in the app.
 
 const users = [
-  { email: 'admin@courtly.test', name: 'Ana Admin', password: 'admin123', role: 'admin' },
-  { email: 'alice@courtly.test', name: 'Alice Silva', password: 'alice123', role: 'user' },
-  { email: 'bob@courtly.test', name: 'Bob Costa', password: 'bob123', role: 'user' },
+  { email: 'admin@courtly.test', name: 'Ana Admin', password: 'demo123', role: 'admin' },
+  { email: 'alice@courtly.test', name: 'Alice Silva', password: 'demo123', role: 'user' },
+  { email: 'bob@courtly.test', name: 'Bob Costa', password: 'demo123', role: 'user' },
 ] as const;
 
 const courts = [

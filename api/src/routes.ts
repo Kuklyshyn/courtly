@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { config } from './config';
 import { currentUser, login, requireAdmin, requireAuth } from './auth';
 import * as bookings from './services/bookings';
 import * as courts from './services/courts';
@@ -12,6 +13,12 @@ import {
 } from './validation';
 
 export const router = Router();
+
+// --- Facility info (public): name, time zone and today's date there, so the UI uses the same calendar as the API ---
+router.get('/meta', (_req, res) => {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: config.facilityTimezone }).format(new Date());
+  res.json({ facilityName: config.facilityName, timezone: config.facilityTimezone, today });
+});
 
 // --- Auth ---
 router.post('/auth/login', async (req, res) => {

@@ -17,6 +17,7 @@ export interface Booking {
   id: number;
   courtId: number;
   courtName: string;
+  courtSport: string;
   userId: number;
   // Local date and hour at the facility, for display. startsAt/endsAt are the exact instants (UTC).
   date: string;
@@ -36,6 +37,7 @@ const BOOKING_COLUMNS = (tzParam: string) => `
   b.id,
   b.court_id AS "courtId",
   c.name AS "courtName",
+  c.sport AS "courtSport",
   b.user_id AS "userId",
   to_char(b.starts_at AT TIME ZONE ${tzParam}, 'YYYY-MM-DD') AS "date",
   extract(hour FROM b.starts_at AT TIME ZONE ${tzParam})::int AS "startHour",
