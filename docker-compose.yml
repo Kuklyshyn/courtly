@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: courtly
+      POSTGRES_PASSWORD: courtly
+      POSTGRES_DB: courtly
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U courtly -d courtly"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://courtly:courtly@db:5432/courtly
+      JWT_SECRET: local-dev-secret-change-me
+      FACILITY_TIMEZONE: Europe/Lisbon
+      PORT: "4000"
+    command: sh -c "npm run migrate && npm run seed && npm start"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  web:
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+  # Backend tests against a separate database: docker compose --profile test run --rm api-test
+  api-test:
+    profiles: ["test"]
+    build:
+      context: ./api
+      target: build
+    environment:
+      DATABASE_URL: postgres://courtly:courtly@db:5432/courtly_test
+      JWT_SECRET: test-secret
+      FACILITY_TIMEZONE: Europe/Lisbon
+    command: npm test
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
